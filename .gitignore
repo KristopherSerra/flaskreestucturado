@@ -1,0 +1,15 @@
+# Entorno virtual
+.venv/
+/Include/
+/Lib/
+/Scripts/
+pyvenv.cfg
+
+# Python
+__pycache__/
+*.pyc
+
+# Datos locales
+preguntas.db
+static/uploads/
+.env

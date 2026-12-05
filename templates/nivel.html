@@ -1,0 +1,44 @@
+{% extends 'layout.html' %}
+{% block title %}Nivel {{ nivel|capitalize }}{% endblock %}
+
+{% block scrypt %}
+<script>const NIVEL = "{{ nivel }}";</script>
+<script src="{{ url_for('static', filename='nivel.js') }}"></script>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <!-- Pantalla inicial -->
+    <div id="pantalla-inicial">
+        <img src="{{ url_for('static', filename=nivel ~ '.png') }}" class="imgMain">
+        <br>
+        <button class="btn" id="btn-comenzar" onclick="comenzarJuego()">COMENZAR A JUGAR</button>
+        <button class="back" onclick="window.location='/'">MENU PRINCIPAL</button>
+    </div>
+
+    <!-- Pantalla juego -->
+    <div class="pantalla-juego" id="pantalla-juego">
+        <div class="contenedor">
+            <img src="{{ url_for('static', filename='1.png') }}" alt="" id="imgPregunta" class="img">
+            <div class="opciones">
+                <button class="btn-out" onclick="VolverAlIndex()">X</button>
+                <h1 id="Preguntas"></h1>
+                {% for letra in ['A', 'B', 'C', 'D'] %}
+                <div class="opcion" id="op{{ loop.index0 }}" onclick="comprobarRespuesta({{ loop.index0 }})">
+                    <div class="letra" id="l{{ loop.index0 }}">{{ letra }}</div>
+                    <div class="respuesta" id="n{{ loop.index0 }}">OPCION {{ letra }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla final -->
+    <div id="pantalla-final">
+        <br>
+        <h2>RESPUESTAS CORRECTAS: <p id="numCorrectas"></p>%</h2>
+        <img src="{{ url_for('static', filename='1.svg') }}" alt="" id="imgFinal" class="gif"><br>
+        <button class="btn" onclick="VolverAlIndex()">VOLVER AL INICIO</button>
+    </div>
+</div>
+{% endblock %}

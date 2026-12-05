@@ -1,0 +1,45 @@
+<html>
+<title>
+    {% block title %} {% endblock %}
+</title>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     {% block head %}<link id="css" rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">{% endblock %}
+    <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+</head>
+
+<script src="{{ url_for('static', filename='scrypt.js') }}" defer></script>
+<script>
+    window.addEventListener('storage', (event) => {
+        if (event.key === 'tema') {
+            cargarTema();
+        }
+    });
+</script>
+    {% block scrypt %}
+    
+    {% endblock %}
+
+<body>
+    {% block content %}
+    {% endblock %}
+
+    <footer class="container footer-colores">
+        <div class="row">
+            <div class="col text-center">
+                <label id="switch">
+                    <input type="checkbox">
+                     
+                    <span class="slider round"></span>
+                    
+                </label>
+            </div>
+        </div> 
+        <p>Modo Daltonismo</p>
+    </footer>
+    
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+{% extends 'layout.html' %}
+{% block title %}Administrar preguntas{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="card admin-card">
+    <div class="admin-top">
+        <h2>Agregar pregunta</h2>
+        <a class="back" href="{{ url_for('admin_logout') }}">SALIR</a>
+    </div>
+
+    {% for m in get_flashed_messages() %}<div class="aviso" role="status">{{ m }}</div>{% endfor %}
+
+    <form class="admin-form" method="post" enctype="multipart/form-data">
+        <label for="nivel">Nivel</label>
+        <select id="nivel" name="nivel" required>
+            {% for n in niveles %}<option value="{{ n }}">{{ n|capitalize }}</option>{% endfor %}
+        </select>
+
+        <label for="texto">Pregunta</label>
+        <input class="campo" id="texto" name="texto" placeholder="Escribí la pregunta" required>
+
+        <p class="ayuda">Tocá la letra de la opción que es la correcta.</p>
+        {% for letra in ['a','b','c','d'] %}
+        <div class="fila-opcion">
+            <input type="radio" id="c{{ loop.index0 }}" name="correcta" value="{{ loop.index0 }}" required>
+            <label class="letra-radio" for="c{{ loop.index0 }}" title="Marcar como correcta">{{ letra|upper }}</label>
+            <input class="campo" name="{{ letra }}" placeholder="Opción {{ letra|upper }}"
+                   aria-label="Opción {{ letra|upper }}" required>
+        </div>
+        {% endfor %}
+
+        <label for="imagen">Imagen (opcional)</label>
+        <input class="campo" id="imagen" type="file" name="imagen" accept="image/*">
+
+        <button class="btn" type="submit">GUARDAR</button>
+    </form>
+
+    <h2>Preguntas cargadas ({{ preguntas|length }})</h2>
+    <ul class="lista-preguntas">
+        {% for p in preguntas %}
+        <li class="item-pregunta">
+            {% if p.imagen %}
+            <img src="{{ url_for('static', filename='uploads/' + p.imagen) }}" alt="">
+            {% else %}
+            <div class="sin-img">sin imagen</div>
+            {% endif %}
+            <div class="texto"><span class="nivel-tag">{{ p.nivel }}</span>{{ p.texto }}</div>
+            <form method="post" action="{{ url_for('eliminar', id=p.id) }}"
+                  onsubmit="return confirm('¿Borrar esta pregunta?')">
+                <button class="borrar" type="submit">✕ Borrar</button>
+            </form>
+        </li>
+        {% else %}
+        <li class="item-pregunta"><div class="texto">Todavía no hay preguntas.</div></li>
+        {% endfor %}
+    </ul>
+
+    <a class="back" href="/">VOLVER AL MENÚ</a>
+</div>
+{% endblock %}
